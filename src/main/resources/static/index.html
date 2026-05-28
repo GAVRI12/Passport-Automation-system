@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Passport System</title>
+</head>
+<body>
+
+<h2>Apply Passport</h2>
+
+<input id="name" placeholder="Name">
+<input id="address" placeholder="Address">
+<input id="nation" placeholder="Nationality">
+
+<button onclick="apply()">Submit</button>
+
+<h2>Applications</h2>
+<ul id="list"></ul>
+
+<script>
+const url = "http://localhost:8080/api/passports";
+
+function apply() {
+    fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            applicantName: document.getElementById("name").value,
+            address: document.getElementById("address").value,
+            nationality: document.getElementById("nation").value,
+            status: "Pending"
+        })
+    }).then(() => load());
+}
+
+function load() {
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            let list = document.getElementById("list");
+            list.innerHTML = "";
+            data.forEach(p => {
+                list.innerHTML += `<li>${p.applicantName} - ${p.status}</li>`;
+            });
+        });
+}
+
+load();
+</script>
+
+</body>
+</html>
